@@ -12,20 +12,21 @@ TITULO = "Como usar o robô de vagas"
 SECOES = [
     ("Como rodar o robô", [
         ("Passo 1", "Salve e feche esta planilha. Com ela aberta, o robô não consegue salvar."),
-        ("Passo 2", "Abra a pasta do projeto, onde está o arquivo robo.py."),
-        ("Passo 3", "Clique na barra de endereço no alto da janela, apague o texto, "
-                    "digite powershell e aperte Enter. Uma janela de comandos vai abrir."),
-        ("Passo 4", "Copie o comando abaixo, cole na janela e aperte Enter:"),
-        ("Comando", r".\.venv\Scripts\python.exe robo.py"),
-        ("Passo 5", "Espere cerca de 30 segundos, até aparecer o resumo com as vagas novas."),
-        ("Passo 6", "Abra a planilha vagas.xlsx de novo."),
+        ("Passo 2", "Abra a pasta do projeto e dê dois cliques no arquivo rodar.bat."),
+        ("Passo 3", "Uma janela preta vai abrir. Espere cerca de 30 segundos, "
+                    "até aparecer a palavra Pronto!"),
+        ("Passo 4", "Aperte qualquer tecla para fechar a janela e abra a planilha de novo."),
         ("Quando", "Uma vez por dia é suficiente. Não rode mais de uma vez por hora."),
     ]),
-    ("Primeira vez neste computador", [
-        ("Antes", "Instale o Python 3.12 ou mais novo (python.org). Depois, na mesma janela "
-                  "de comandos, rode uma vez os dois comandos abaixo, um de cada vez:"),
-        ("Comando 1", "python -m venv .venv"),
-        ("Comando 2", r".\.venv\Scripts\python.exe -m pip install -r requirements.txt"),
+    ("Primeira vez em outro computador", [
+        ("Antes", "Instale o Python 3.12 ou mais novo (python.org) e marque a opção "
+                  "Add python.exe to PATH."),
+        ("Depois", "Dê dois cliques no rodar.bat. Ele instala o resto sozinho."),
+    ]),
+    ("Outra forma, pelo PowerShell", [
+        ("Como abrir", "Na pasta do projeto, clique na barra de endereço, digite powershell "
+                       "e aperte Enter. Depois, cole o comando:"),
+        ("Comando", r".\.venv\Scripts\python.exe robo.py"),
     ]),
     ("O que tem em cada aba", [
         ("Aceita Brasil", "Vagas abertas para quem mora no Brasil. Comece por aqui."),

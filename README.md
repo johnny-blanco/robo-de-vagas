@@ -58,7 +58,15 @@ Jobicy e Himalayas já são consultadas com filtro de Brasil. O Remote OK não t
 
 ## Como usar (Windows)
 
-Precisa do Python 3.12 ou mais novo. No PowerShell, dentro da pasta do projeto:
+1. Instale o [Python](https://www.python.org/downloads/) 3.12 ou mais novo e marque a opção **Add python.exe to PATH**.
+2. Baixe este projeto: botão **Code → Download ZIP**. Depois, extraia a pasta.
+3. Dê dois cliques em **`rodar.bat`**. Na primeira vez, ele também instala o que falta.
+
+O resultado fica em `vagas.xlsx`. Feche o Excel antes de rodar de novo.
+
+A planilha tem uma aba **"Como usar"** com o passo a passo e o que você pode mudar nela.
+
+Se preferir usar o PowerShell, dentro da pasta do projeto:
 
 ```powershell
 python -m venv .venv
@@ -66,9 +74,7 @@ python -m venv .venv
 .\.venv\Scripts\python.exe robo.py
 ```
 
-O resultado fica em `vagas.xlsx`. Os dois primeiros comandos são só para a primeira vez. Nas próximas, feche o Excel e rode só o último.
-
-A planilha tem uma aba **"Como usar"** com o passo a passo e o que você pode mudar nela.
+Os dois primeiros comandos são só para a primeira vez.
 
 Para rodar os testes:
 
@@ -80,7 +86,8 @@ Para rodar os testes:
 
 | Arquivo | O que faz |
 |---|---|
-| `robo.py` | Junta todas as partes. É o arquivo que você executa. |
+| `rodar.bat` | Roda o robô com dois cliques. |
+| `robo.py` | Junta todas as partes. É o programa principal. |
 | `fontes/` | Um arquivo para cada site, mais as funções em comum. |
 | `palavras.py` | Procura as palavras-chave. |
 | `classificacao.py` | Decide se a vaga aceita o Brasil e explica o motivo. |
@@ -163,7 +170,15 @@ Jobicy and Himalayas are already queried with a Brazil filter. The Remote OK API
 
 ## How to use (Windows)
 
-You need Python 3.12 or newer. In PowerShell, inside the project folder:
+1. Install [Python](https://www.python.org/downloads/) 3.12 or newer and check **Add python.exe to PATH**.
+2. Download this project: **Code → Download ZIP**. Then extract the folder.
+3. Double-click **`rodar.bat`**. The first time, it also installs what is missing.
+
+The result is saved to `vagas.xlsx`. Close Excel before running again.
+
+The spreadsheet has a **"Como usar"** (how to use) sheet with step-by-step instructions, in Portuguese.
+
+If you prefer PowerShell, inside the project folder:
 
 ```powershell
 python -m venv .venv
@@ -171,9 +186,7 @@ python -m venv .venv
 .\.venv\Scripts\python.exe robo.py
 ```
 
-The result is saved to `vagas.xlsx`. The first two commands are only needed once. After that, close Excel and run just the last one.
-
-The spreadsheet has a **"Como usar"** (how to use) sheet with step-by-step instructions, in Portuguese.
+The first two commands are only needed once.
 
 To run the tests:
 
@@ -185,7 +198,8 @@ To run the tests:
 
 | File | What it does |
 |---|---|
-| `robo.py` | Connects all the parts. This is the file you run. |
+| `rodar.bat` | Runs the bot with a double-click. |
+| `robo.py` | Connects all the parts. This is the main program. |
 | `fontes/` | One file per website, plus shared functions. |
 | `palavras.py` | Looks for the keywords. |
 | `classificacao.py` | Decides whether the job accepts Brazil and explains why. |
