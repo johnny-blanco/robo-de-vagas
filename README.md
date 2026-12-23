@@ -44,7 +44,7 @@ Números medidos em uma execução real, em 23/12/2026:
 - A execução levou **25 segundos**.
 - **54** das 129 vagas são de meio período, freelance ou contrato.
 - Ao rodar de novo em seguida, **nenhuma** vaga se repetiu.
-- **33** testes automáticos passam.
+- **34** testes automáticos passam.
 
 Jobicy e Himalayas já são consultadas com filtro de Brasil. O Remote OK não tem esse filtro na API, por isso as vagas "Não aceita" vieram dele.
 
@@ -66,7 +66,9 @@ python -m venv .venv
 .\.venv\Scripts\python.exe robo.py
 ```
 
-O resultado fica em `vagas.xlsx`. Feche o Excel antes de rodar.
+O resultado fica em `vagas.xlsx`. Os dois primeiros comandos são só para a primeira vez. Nas próximas, feche o Excel e rode só o último.
+
+A planilha tem uma aba **"Como usar"** com o passo a passo e o que você pode mudar nela.
 
 Para rodar os testes:
 
@@ -84,6 +86,7 @@ Para rodar os testes:
 | `classificacao.py` | Decide se a vaga aceita o Brasil e explica o motivo. |
 | `prioridade.py` | Encontra meio período, freelance e contrato. |
 | `planilha.py` | Lê, ordena e salva o Excel. |
+| `guia.py` | Textos da aba "Como usar". |
 | `testes/` | Testes que não usam a internet. |
 
 ## Fontes e limites
@@ -146,7 +149,7 @@ Numbers measured in a real run on December 23, 2026:
 - The run took **25 seconds**.
 - **54** of the 129 jobs are part-time, freelance or contract.
 - Running it again right after added **no** repeated jobs.
-- **33** automated tests pass.
+- **34** automated tests pass.
 
 Jobicy and Himalayas are already queried with a Brazil filter. The Remote OK API has no such filter, which is why the "does not accept" jobs came from there.
 
@@ -168,7 +171,9 @@ python -m venv .venv
 .\.venv\Scripts\python.exe robo.py
 ```
 
-The result is saved to `vagas.xlsx`. Close Excel before running.
+The result is saved to `vagas.xlsx`. The first two commands are only needed once. After that, close Excel and run just the last one.
+
+The spreadsheet has a **"Como usar"** (how to use) sheet with step-by-step instructions, in Portuguese.
 
 To run the tests:
 
@@ -186,6 +191,7 @@ To run the tests:
 | `classificacao.py` | Decides whether the job accepts Brazil and explains why. |
 | `prioridade.py` | Finds part-time, freelance and contract jobs. |
 | `planilha.py` | Reads, sorts and saves the Excel file. |
+| `guia.py` | Text for the "Como usar" sheet. |
 | `testes/` | Tests that do not use the internet. |
 
 ## Sources and limits

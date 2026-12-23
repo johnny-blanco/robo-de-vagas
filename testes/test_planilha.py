@@ -8,6 +8,7 @@ from unittest.mock import patch
 from openpyxl import Workbook, load_workbook
 
 from classificacao import ACEITA, NAO_ACEITA, VERIFICAR
+from guia import NOME_DA_ABA
 from planilha import COLUNAS, ErroNaPlanilha, salvar_vagas
 from prioridade import completar_tipo, tem_prioridade
 
@@ -51,10 +52,19 @@ class TestePlanilha(unittest.TestCase):
             criar_vaga(3, classificacao=NAO_ACEITA),
         ])
         livro = load_workbook(self.caminho)
-        self.assertEqual(livro.sheetnames, [ACEITA, VERIFICAR, NAO_ACEITA])
+        self.assertEqual(livro.sheetnames, [NOME_DA_ABA, ACEITA, VERIFICAR, NAO_ACEITA])
+        self.assertEqual(livro.active.title, ACEITA)
         self.assertEqual([celula.value for celula in livro[ACEITA][1]], list(COLUNAS))
         self.assertEqual(self.titulos(VERIFICAR), ["Vaga 2"])
         self.assertEqual(self.titulos(NAO_ACEITA), ["Vaga 3"])
+
+    def test_guia_tem_o_comando_e_nao_se_repete(self):
+        for _ in range(2):
+            salvar_vagas(self.caminho, [criar_vaga(1)])
+        livro = load_workbook(self.caminho)
+        self.assertEqual(len(livro.sheetnames), 4)
+        textos = [linha[1] for linha in livro[NOME_DA_ABA].iter_rows(values_only=True)]
+        self.assertIn(r".\.venv\Scripts\python.exe robo.py", textos)
 
     def test_nao_repete_entre_execucoes(self):
         self.assertEqual(len(salvar_vagas(self.caminho, [criar_vaga(1), criar_vaga(1)])), 1)

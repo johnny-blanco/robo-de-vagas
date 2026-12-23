@@ -11,6 +11,7 @@ from openpyxl.styles import Alignment, Font, PatternFill
 from openpyxl.utils import get_column_letter
 
 from classificacao import ACEITA, NAO_ACEITA, VERIFICAR, tirar_acentos
+from guia import NOME_DA_ABA, SECOES, TITULO
 from prioridade import tem_prioridade
 
 ABAS = [ACEITA, VERIFICAR, NAO_ACEITA]
@@ -31,6 +32,7 @@ COLUNAS = {
 
 COR_DO_CABECALHO = PatternFill("solid", fgColor="1F4E78")
 COR_DA_PRIORIDADE = PatternFill("solid", fgColor="E2F0D9")
+COR_DO_COMANDO = PatternFill("solid", fgColor="F2F2F2")
 
 
 class ErroNaPlanilha(Exception):
@@ -120,6 +122,37 @@ def ordenar(linhas):
     )
 
 
+def escrever_guia(livro):
+    """Cria a aba "Como usar", com os textos do arquivo guia.py."""
+    if NOME_DA_ABA in livro.sheetnames:
+        livro.remove(livro[NOME_DA_ABA])
+    aba = livro.create_sheet(NOME_DA_ABA, 0)
+    aba.sheet_view.showGridLines = False
+    aba.column_dimensions["A"].width = 20
+    aba.column_dimensions["B"].width = 90
+
+    aba["A1"] = TITULO
+    aba["A1"].font = Font(bold=True, size=16)
+    numero = 3
+    for titulo, linhas in SECOES:
+        celula = aba.cell(numero, 1, titulo)
+        celula.font = Font(bold=True, color="FFFFFF")
+        celula.fill = aba.cell(numero, 2).fill = COR_DO_CABECALHO
+        numero += 1
+        for rotulo, explicacao in linhas:
+            aba.cell(numero, 1, rotulo).font = Font(bold=True)
+            celula = aba.cell(numero, 2, explicacao)
+            if rotulo.startswith("Comando"):
+                celula.font = Font(name="Consolas")
+                celula.fill = COR_DO_COMANDO
+            for coluna in (1, 2):
+                aba.cell(numero, coluna).alignment = Alignment(vertical="top", wrap_text=True)
+            if len(explicacao) > 95:  # texto longo precisa de duas linhas
+                aba.row_dimensions[numero].height = 32
+            numero += 1
+        numero += 1  # linha vazia entre as seções
+
+
 def escrever_aba(livro, nome, posicao, linhas, colunas):
     if nome in livro.sheetnames:
         livro.remove(livro[nome])
@@ -187,7 +220,8 @@ def salvar_vagas(caminho, vagas):
     for linha in linhas:
         colunas.extend(nome for nome in linha if nome not in colunas)
 
-    for posicao, nome in enumerate(ABAS):
+    escrever_guia(livro)
+    for posicao, nome in enumerate(ABAS, start=1):
         da_aba = [
             linha
             for linha in linhas
@@ -195,7 +229,10 @@ def salvar_vagas(caminho, vagas):
             == nome
         ]
         escrever_aba(livro, nome, posicao, da_aba, colunas)
-    livro.active = 0
+    # Abre sempre em "Aceita Brasil", com só essa aba selecionada.
+    livro.active = livro[ACEITA]
+    for aba in livro.worksheets:
+        aba.sheet_view.tabSelected = aba.title == ACEITA
 
     # Salva em um arquivo provisório e só depois troca pelo verdadeiro.
     # Se algo der errado no meio, a planilha antiga continua inteira.
