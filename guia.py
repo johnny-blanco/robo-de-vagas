@@ -10,6 +10,13 @@ TITULO = "Como usar o robô de vagas"
 
 # Cada seção tem um título e uma lista de linhas: (rótulo, explicação).
 SECOES = [
+    ("Para que serve", [
+        ("Objetivo", "Encontrar vagas remotas que aceitam quem mora no Brasil, "
+                     "sem precisar abrir vaga por vaga em vários sites."),
+        ("O que ele faz", "Busca vagas em três sites, separa as que aceitam o Brasil, explica "
+                          "o motivo e junta tudo nesta planilha, sem repetir."),
+        ("O que não faz", "Não se candidata por você. A escolha e a candidatura são suas."),
+    ]),
     ("Como rodar o robô", [
         ("Passo 1", "Salve e feche esta planilha. Com ela aberta, o robô não consegue salvar."),
         ("Passo 2", "Abra a pasta do projeto e dê dois cliques no arquivo rodar.bat."),

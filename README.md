@@ -4,6 +4,14 @@
 
 Um robô em Python que busca vagas remotas em três sites, separa as que aceitam quem mora no Brasil e salva tudo em uma planilha do Excel.
 
+## Objetivo
+
+Ajudar quem mora no Brasil a encontrar trabalho remoto com menos tempo de busca. O robô reúne as vagas em um só lugar e mostra quais aceitam o Brasil. A pessoa só precisa ler as melhores e decidir onde se candidatar.
+
+Ele não se candidata a nenhuma vaga: a escolha continua sendo da pessoa.
+
+Também é um projeto de estudo, criado para aprender automação com Python na prática.
+
 ## O problema
 
 Muitas vagas "remotas" só aceitam pessoas de certos países. Descobrir isso abrindo vaga por vaga, em vários sites, é lento e repetitivo.
@@ -113,6 +121,14 @@ Para rodar os testes:
 [Português](#robô-de-vagas-remotas) | **English**
 
 A Python bot that searches three websites for remote jobs, finds the ones open to people living in Brazil, and saves everything to an Excel spreadsheet.
+
+## Goal
+
+Help people living in Brazil find remote work with less time spent searching. The bot gathers jobs in one place and shows which ones accept Brazil. The person only has to read the best ones and decide where to apply.
+
+It does not apply to any job: the choice stays with the person.
+
+It is also a study project, created to learn automation with Python in practice.
 
 ## The problem
 
